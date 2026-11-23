@@ -14,6 +14,7 @@ in
       users."${nym}".imports = with inputs.self.homeModules; [
         desktop
         parrisj
+        photography
         personal
       ];
     };
@@ -35,7 +36,10 @@ in
       loader.systemd-boot.enable = true;
       loader.efi.canTouchEfiVariables = true;
       initrd.kernelModules = [ "amdgpu" ];
-      supportedFilesystems = [ "ntfs" ];
+      supportedFilesystems = [
+        "hfsplus"
+        "ntfs"
+      ];
     };
 
     environment.systemPackages = with pkgs; [
@@ -58,6 +62,8 @@ in
       solaar
       headscale
     ];
+
+    services.tailscale.enable = true;
 
     services.pulseaudio = {
       enable = false;
